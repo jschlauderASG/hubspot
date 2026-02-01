@@ -1,0 +1,9 @@
+# Copy this file to hubspot.config.yml and fill in your values.
+# Keep hubspot.config.yml local; it is ignored by git.
+
+defaultPortal: your-portal
+portals:
+  - name: your-portal
+    portalId: 12345678
+    authType: personalaccesskey
+    personalAccessKey: "REPLACE_WITH_PRIVATE_APP_TOKEN"
