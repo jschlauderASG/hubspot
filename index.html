@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IMPACT ADVISORY | ImpactIRM</title>
+    <meta name="description" content="Get visibility into your organization's compliance on your terms - as often (or as little) as you need it.">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <style>
+      :root {
+        --color-primary: #4f38e0;
+        --color-primary-dark: #3a2bc0;
+        --color-ink: #09152b;
+        --color-muted: #475467;
+        --color-border: #e4e7ec;
+        --color-light: #f7f9fc;
+        --color-soft: #eef2ff;
+        --shadow-soft: 0 16px 40px rgba(15, 23, 42, 0.08);
+        --radius-lg: 20px;
+        --radius-md: 14px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+        color: var(--color-ink);
+        background: #fff;
+        line-height: 1.6;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: min(1200px, 92%);
+        margin: 0 auto;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: #fff;
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 20px 0;
+      }
+
+      .logo {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+
+      .nav {
+        display: flex;
+        gap: 24px;
+        font-weight: 500;
+        color: var(--color-muted);
+      }
+
+      .nav a:hover {
+        color: var(--color-primary);
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 22px;
+        border-radius: 999px;
+        font-weight: 600;
+        border: 1px solid transparent;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+      }
+
+      .button.primary {
+        background: var(--color-primary);
+        color: #fff;
+        box-shadow: 0 10px 24px rgba(79, 56, 224, 0.22);
+      }
+
+      .button.primary:hover {
+        background: var(--color-primary-dark);
+      }
+
+      .button.ghost {
+        border-color: var(--color-border);
+        color: var(--color-ink);
+        background: #fff;
+      }
+
+      .button.ghost:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+      }
+
+      section {
+        padding: 80px 0;
+      }
+
+      .hero {
+        background: linear-gradient(180deg, var(--color-light) 0%, #fff 100%);
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 48px;
+        align-items: center;
+      }
+
+      .eyebrow {
+        color: var(--color-primary);
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-size: 13px;
+        margin-bottom: 12px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.6rem, 4vw, 3.6rem);
+        margin: 0 0 16px;
+      }
+
+      .hero p {
+        margin: 0 0 16px;
+        color: var(--color-muted);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      .hero-panel {
+        background: #fff;
+        border-radius: var(--radius-lg);
+        padding: 32px;
+        border: 1px solid var(--color-border);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .hero-panel h3 {
+        margin-top: 0;
+        margin-bottom: 12px;
+        font-size: 20px;
+      }
+
+      .check-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 12px;
+      }
+
+      .check-list li {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        color: var(--color-muted);
+      }
+
+      .check-list span {
+        color: var(--color-primary);
+        font-weight: 700;
+      }
+
+      .section-header {
+        text-align: center;
+        max-width: 720px;
+        margin: 0 auto 48px;
+      }
+
+      .section-header h2 {
+        margin: 0 0 12px;
+        font-size: clamp(2rem, 3vw, 2.8rem);
+      }
+
+      .section-header p {
+        margin: 0;
+        color: var(--color-muted);
+      }
+
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 24px;
+      }
+
+      .card {
+        background: #fff;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--color-border);
+        padding: 24px;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+      }
+
+      .card h3 {
+        margin-top: 0;
+        margin-bottom: 12px;
+        font-size: 20px;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--color-muted);
+      }
+
+      .feature-block {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px;
+        align-items: center;
+        padding: 28px;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--color-border);
+        background: #fff;
+        box-shadow: var(--shadow-soft);
+      }
+
+      .feature-block + .feature-block {
+        margin-top: 32px;
+      }
+
+      .feature-block.reverse {
+        direction: rtl;
+      }
+
+      .feature-block.reverse > * {
+        direction: ltr;
+      }
+
+      .feature-image {
+        background: var(--color-soft);
+        border-radius: var(--radius-md);
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 200px;
+      }
+
+      .feature-image img {
+        width: 100%;
+        max-width: 320px;
+      }
+
+      .feature-content h3 {
+        margin-top: 0;
+      }
+
+      .frameworks {
+        background: var(--color-light);
+      }
+
+      .tag-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+        margin-top: 24px;
+      }
+
+      .tag {
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: #fff;
+        border: 1px solid var(--color-border);
+        font-weight: 600;
+        color: var(--color-ink);
+      }
+
+      .features-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+      }
+
+      .features-list .card {
+        text-align: center;
+      }
+
+      .pricing {
+        background: var(--color-light);
+      }
+
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 24px;
+      }
+
+      .pricing-card {
+        background: #fff;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        box-shadow: var(--shadow-soft);
+      }
+
+      .pricing-card.featured {
+        border: 2px solid var(--color-primary);
+        box-shadow: 0 20px 45px rgba(79, 56, 224, 0.2);
+      }
+
+      .pricing-card h3 {
+        margin: 0;
+        font-size: 22px;
+      }
+
+      .price {
+        font-size: 32px;
+        font-weight: 700;
+      }
+
+      .price span {
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--color-muted);
+      }
+
+      .pricing-card ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+        color: var(--color-muted);
+      }
+
+      .pricing-card li {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+      }
+
+      .pricing-card li::before {
+        content: "✓";
+        color: var(--color-primary);
+        font-weight: 700;
+      }
+
+      .addons {
+        background: #fff;
+      }
+
+      .cta-section {
+        background: var(--color-ink);
+        color: #fff;
+        text-align: center;
+      }
+
+      .cta-section .button {
+        margin-top: 20px;
+      }
+
+      .footer {
+        padding: 40px 0;
+        border-top: 1px solid var(--color-border);
+        color: var(--color-muted);
+        font-size: 14px;
+      }
+
+      @media (max-width: 900px) {
+        .hero-grid,
+        .feature-block {
+          grid-template-columns: 1fr;
+        }
+
+        .nav {
+          display: none;
+        }
+
+        .header-inner {
+          justify-content: space-between;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="logo">IMPACT IRM</div>
+        <nav class="nav">
+          <a href="#overview">Overview</a>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#contact">Company</a>
+        </nav>
+        <a class="button primary" href="#pricing">Get started</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="overview">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow">Leverage the full functionality of IMPACT IRM</div>
+            <h1>IMPACT ADVISORY</h1>
+            <p>Get visibility into your organization's compliance on your terms - as often (or as little) as you need it.</p>
+            <p>Impact Integrated Risk Management (IRM) software is a consolidated, cloud-based platform that provides collaborative, increased visibility into the data and processes that affect organizations' overall security and compliance.</p>
+            <div class="hero-actions">
+              <a class="button primary" href="#pricing">Get started</a>
+              <a class="button ghost" href="#features">View features</a>
+            </div>
+          </div>
+          <div class="hero-panel">
+            <h3>Powerful features</h3>
+            <ul class="check-list">
+              <li><span>✓</span>Consolidate all risks in a centralized register.</li>
+              <li><span>✓</span>5x5 risk matrices with inherent and residual scoring.</li>
+              <li><span>✓</span>Monitor treatment plans, assign owners, and watch your risk posture improve over time with real-time dashboards.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="features">
+        <div class="container">
+          <div class="section-header">
+            <h2>Leverage the full functionality of IMPACT IRM</h2>
+            <p>Powerful features that help compliance teams work smarter, not harder.</p>
+          </div>
+          <div class="cards-grid">
+            <article class="card">
+              <h3>One source of truth</h3>
+              <p>Consolidate all risks in a centralized register. No more spreadsheets scattered across departments. Everyone works from the same data.</p>
+            </article>
+            <article class="card">
+              <h3>Smart scoring</h3>
+              <p>5x5 risk matrices with inherent and residual scoring. Automatically calculate risk levels based on likelihood and impact.</p>
+            </article>
+            <article class="card">
+              <h3>Track progress</h3>
+              <p>Monitor treatment plans, assign owners, and watch your risk posture improve over time with real-time dashboards.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-header">
+            <h2>Everything you need to manage risk</h2>
+          </div>
+          <div class="feature-block">
+            <div class="feature-image">
+              <img src="https://stage.impactirm.com/hubfs/Impact%20Risk%20Image.svg" alt="Impact Risk Image">
+            </div>
+            <div class="feature-content">
+              <h3>Centralized risk register</h3>
+              <p>Track all your risks in one place with custom fields, categories, and tags. Filter, sort, and search to find exactly what you need.</p>
+            </div>
+          </div>
+          <div class="feature-block reverse">
+            <div class="feature-image">
+              <img src="https://stage.impactirm.com/hubfs/Impact%20Risk%20Image.svg" alt="Impact Risk Image">
+            </div>
+            <div class="feature-content">
+              <h3>Inherent &amp; Residual Scoring</h3>
+              <p>Assess risks before and after controls with industry-standard 5x5 matrices. See exactly how your mitigations reduce risk.</p>
+            </div>
+          </div>
+          <div class="feature-block">
+            <div class="feature-image">
+              <img src="https://stage.impactirm.com/hubfs/Impact%20Risk%20Image.svg" alt="Impact Risk Image">
+            </div>
+            <div class="feature-content">
+              <h3>Treatment plans</h3>
+              <p>Document how you're addressing each risk with structured treatment plans. Track progress from identification to closure.</p>
+            </div>
+          </div>
+          <div class="feature-block reverse">
+            <div class="feature-image">
+              <img src="https://stage.impactirm.com/hubfs/Impact%20Risk%20Image.svg" alt="Impact Risk Image">
+            </div>
+            <div class="feature-content">
+              <h3>Executive dashboard</h3>
+              <p>Share your risk posture with leadership using beautiful, automated dashboards. No more manual report building.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="frameworks">
+        <div class="container">
+          <div class="section-header">
+            <h2>Built for compliance frameworks</h2>
+            <p>Pre-mapped controls and risk templates for the frameworks you need. Start compliant from day one:</p>
+          </div>
+          <div class="tag-list">
+            <span class="tag">SOC 2</span>
+            <span class="tag">ISO 270001</span>
+            <span class="tag">HIPAA</span>
+            <span class="tag">PCI-DSS</span>
+            <span class="tag">NIST CSF</span>
+            <span class="tag">CMMC</span>
+            <span class="tag">GDPR</span>
+            <span class="tag">CCPA</span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-header">
+            <h2>Powerful features</h2>
+          </div>
+          <div class="features-list">
+            <article class="card"><h3>Automated notifications</h3></article>
+            <article class="card"><h3>Analytics &amp; trends</h3></article>
+            <article class="card"><h3>Custom categories</h3></article>
+            <article class="card"><h3>Role-based access</h3></article>
+            <article class="card"><h3>Audit trail</h3></article>
+            <article class="card"><h3>API access</h3></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="pricing" id="pricing">
+        <div class="container">
+          <div class="section-header">
+            <h2>Transparent pricing</h2>
+            <p>No sales calls. No hidden fees. No surprises. Choose the plan that fits your needs and get started in minutes.</p>
+          </div>
+          <div class="pricing-grid">
+            <article class="pricing-card">
+              <div>
+                <h3>Starter</h3>
+                <p>Perfect for small teams and startups getting started with risk management</p>
+                <div class="price">$99 <span>/month</span></div>
+              </div>
+              <ul>
+                <li>Up to 5 users</li>
+                <li>2 compliance frameworks</li>
+                <li>Unlimited risks</li>
+                <li>Risk register &amp; scoring</li>
+                <li>Basic dashboards</li>
+                <li>CSV export</li>
+                <li>Email support</li>
+                <li>And more...</li>
+              </ul>
+              <a class="button primary" href="#contact">Get started</a>
+            </article>
+            <article class="pricing-card">
+              <div>
+                <h3>Professional</h3>
+                <p>For growing companies with more complex compliance requirements</p>
+                <div class="price">$299 <span>/month</span></div>
+              </div>
+              <ul>
+                <li>Up to 25 users</li>
+                <li>5 compliance frameworks</li>
+                <li>Everything in Starter plan, plus:</li>
+                <li>Advanced analytics</li>
+                <li>Custom categories</li>
+                <li>API access</li>
+                <li>Priority support</li>
+                <li>And more...</li>
+              </ul>
+              <a class="button primary" href="#contact">Get started</a>
+            </article>
+            <article class="pricing-card">
+              <div>
+                <h3>Enterprise</h3>
+                <p>For large organizations with advanced security and compliance needs</p>
+                <div class="price">$799 <span>/month</span></div>
+              </div>
+              <ul>
+                <li>Unlimited users</li>
+                <li>Unlimited frameworks</li>
+                <li>Everything in Professional plan</li>
+                <li>AWS GovCloud option</li>
+                <li>SSO/SAML</li>
+                <li>Custom integrations</li>
+                <li>Dedicated support</li>
+                <li>And more...</li>
+              </ul>
+              <a class="button primary" href="#contact">Get started</a>
+            </article>
+            <article class="pricing-card featured">
+              <div>
+                <h3>Advisory</h3>
+                <p>White-label, multi-tenant, or specialized deployment partners</p>
+                <div class="price">$3999 <span>/year</span></div>
+              </div>
+              <ul>
+                <li>All features of IMPACT IRM</li>
+                <li>White-label branding</li>
+                <li>Multi-tenant architecture</li>
+                <li>Custom framework development</li>
+                <li>Dedicated infrastructure</li>
+                <li>Implementation support</li>
+                <li>Partner pricing</li>
+                <li>24/7 premium support</li>
+                <li>And more...</li>
+              </ul>
+              <a class="button primary" href="#contact">Get started</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="addons">
+        <div class="container">
+          <div class="section-header">
+            <h2>Customize your plan</h2>
+          </div>
+          <div class="cards-grid">
+            <article class="card">
+              <h3>Additional users</h3>
+              <p>Add more team members to your plan. $10/user/month</p>
+            </article>
+            <article class="card">
+              <h3>Additional frameworks</h3>
+              <p>Add more compliance frameworks. $50/framework/month</p>
+            </article>
+            <article class="card">
+              <h3>GovCloud deployment</h3>
+              <p>Deploy to AWS GovCloud for federal compliance. $200/month</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-section" id="contact">
+        <div class="container">
+          <h2>Ready for maximum IMPACT?</h2>
+          <a class="button primary" href="#pricing">Get started</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div>IMPACT IRM | IMPACT ADVISORY</div>
+      </div>
+    </footer>
+  </body>
+</html>
